@@ -121,6 +121,43 @@ h2 { font-weight: 700; font-size: 15px; }
 .attempt-list button:hover { background: #324e40; }
 .outcome { font-weight: 700; color: #ffb3a4; }
 .outcome.success { color: #bfdf9e; }
+
+/* 凸梁与连续姿态路径 */
+.turn-overlay { pointer-events: none; }
+.beam-shape { fill: #2a3f36; stroke: #8aa190; stroke-width: 2; opacity: .92; }
+.beam-ridge { stroke: #d8e6cf; stroke-width: 2.4; stroke-dasharray: 7 6; opacity: .85; }
+.beam-label { fill: #f2f3df; font-size: 12px; font-weight: 700; text-anchor: middle; }
+.plan-hip { fill: none; stroke: #ffce63; stroke-width: 3; stroke-dasharray: 7 6; opacity: .95; }
+.plan-hip.blocked { stroke: #ff8f7a; }
+.plan-end { fill: none; stroke: #9fd6c2; stroke-width: 2; stroke-dasharray: 3 5; opacity: .8; }
+.turn-dot { stroke: #142321; stroke-width: 1.5; }
+.turn-dot.left { fill: #8fc7ff; }
+.turn-dot.right { fill: #ffb38a; }
+.block-dot { fill: #ff7a63; opacity: .5; }
+.failure-dot { fill: none; stroke: #ff6a52; stroke-width: 3; }
+.failure-label { fill: #ffb6a6; font-size: 12px; font-weight: 700; }
+
+/* 转胯绕角面板 */
+.turn-panel .section-heading h2 { display: flex; align-items: center; gap: 7px; }
+.side-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+.side-button { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; border: 1px solid #4c6053; background: #253a31; border-radius: 5px; font-size: 12px; }
+.side-button.selected { border-color: var(--yellow); color: var(--yellow); background: #3d4630; }
+.plan-list { display: grid; gap: 7px; }
+.plan-card { text-align: left; border: 1px solid #4c6053; background: #253a31; border-radius: 6px; padding: 9px 10px; display: grid; gap: 6px; }
+.plan-card.selected { border-color: var(--yellow); box-shadow: inset 3px 0 var(--yellow); }
+.plan-card.dim { opacity: .72; }
+.plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.plan-head b { font-size: 13px; }
+.plan-tag { font-size: 11px; padding: 2px 7px; border-radius: 10px; white-space: nowrap; }
+.plan-tag.ok { background: #3f5d43; color: #bfe6ab; }
+.plan-tag.warn { background: #5d5236; color: #f0d489; }
+.plan-tag.bad { background: #5e3a33; color: #ffb6a6; }
+.plan-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 8px; font-size: 12px; color: var(--muted); }
+.plan-metrics b { color: #e2ecda; font-weight: 700; }
+.plan-blocked { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: #ffb6a6; font-size: 11px; }
+.turn-hint { color: var(--muted); font-size: 12px; margin-top: 8px; line-height: 1.5; }
+.review-blocked { display: grid; gap: 4px; color: #ffb6a6; font-size: 12px; margin-bottom: 8px; }
+
 @media (max-width: 1120px) {
   .dashboard { grid-template-columns: minmax(0, 1fr) 260px; }
   .routes { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 0; }

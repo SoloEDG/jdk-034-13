@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-vue-next';
 import type { Attempt, MoveRecord } from '../../../shared/types';
 import { limbNames } from '../../limbs';
 import { failures } from '../../actions';
+import { intervalText, planLabel, SAMPLES } from '../../turn';
 
 defineProps<{ attempt: Attempt; frame: MoveRecord; step: number }>();
 defineEmits<{ jump: [index: number]; close: [] }>();
@@ -20,10 +21,19 @@ defineEmits<{ jump: [index: number]; close: [] }>();
     </div>
     <dl class="action-data">
       <div><dt>{{ limbNames[frame.move.limb] }}</dt><dd>{{ frame.before[frame.move.limb] }} → {{ frame.move.target }}</dd></div>
+      <div v-if="frame.plan"><dt>连续方案</dt><dd>{{ planLabel(frame.plan) }}</dd></div>
       <div><dt>体力变化</dt><dd>{{ frame.energyBefore }} → {{ frame.energyAfter }}</dd></div>
       <div><dt>离点支撑余量</dt><dd>{{ frame.support.margin }}</dd></div>
       <div><dt>落点支撑余量</dt><dd>{{ frame.landing.margin }}</dd></div>
+      <div v-if="frame.plan"><dt>最大 / 最差余量</dt><dd>{{ frame.plan.peakMargin }} / {{ frame.plan.worstMargin }}</dd></div>
     </dl>
-    <p v-if="frame.failure" class="action-warning" role="status">{{ failures[frame.failure] }}</p>
+    <div v-if="frame.blocked?.length" class="review-blocked">
+      <span v-for="(interval, index) in frame.blocked" :key="index">阻断区间 {{ intervalText(interval) }}<template v-if="interval.beamId"> · 梁 {{ interval.beamId }}</template></span>
+    </div>
+    <p v-if="frame.firstFailure" class="action-warning" role="status">
+      {{ failures[frame.firstFailure.kind] }}：首次发生在第 {{ frame.firstFailure.segment }} / {{ SAMPLES }} 段
+      <template v-if="frame.firstFailure.beamId">（梁 {{ frame.firstFailure.beamId }}）</template>
+    </p>
+    <p v-else-if="frame.failure" class="action-warning" role="status">{{ failures[frame.failure] }}</p>
   </section>
 </template>

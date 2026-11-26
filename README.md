@@ -11,6 +11,7 @@ npm run dev
 
 ```sh
 npm run typecheck
+npm test
 npm run build
 docker compose up --build
 ```

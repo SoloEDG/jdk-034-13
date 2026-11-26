@@ -4,13 +4,15 @@ import { holdAt, routes, useWall } from '../features/wall';
 import { balance, useLimbs } from '../features/limbs';
 import { useStamina } from '../features/stamina';
 import { useActions } from '../features/actions';
+import { useTurn } from '../features/turn';
 import { useRecords } from '../features/records';
 
 export function useChallenge() {
   const wall = useWall();
   const limbs = useLimbs(wall.route.value.start);
   const stamina = useStamina(wall.route.value.energy);
-  const actions = useActions(wall.route, limbs.contacts, limbs.selected, stamina.remaining);
+  const turn = useTurn();
+  const actions = useActions(wall.route, limbs.contacts, limbs.selected, stamina.remaining, turn.allowedSide, turn.selectedPlan);
   const records = useRecords();
   const shownRoute = computed(() => routes.find(item => item.id === records.active.value?.routeId) ?? wall.route.value);
   const shownContacts = computed(() => {
@@ -32,6 +34,7 @@ export function useChallenge() {
     wall.choose(id);
     limbs.reset(wall.route.value.start);
     stamina.reset(wall.route.value.energy);
+    turn.reset();
     actions.reset();
   }
   function chooseLimb(limb: Limb) {
@@ -51,7 +54,8 @@ export function useChallenge() {
   }
 
   return {
-    ...wall, ...limbs, ...stamina, ...actions, ...records, shownRoute, shownContacts, shownBalance,
-    shownStates, targetMark, locked, start, chooseLimb, execute, chooseHold: actions.choose,
+    ...wall, ...limbs, ...stamina, ...turn, ...actions, ...records,
+    shownRoute, shownContacts, shownBalance, shownStates, targetMark, locked,
+    start, chooseLimb, execute, chooseHold: actions.choose,
   };
 }

@@ -5,12 +5,14 @@ import { RouteList, WallBoard } from '../features/wall';
 import { ClimberPose, LimbControls, limbNames } from '../features/limbs';
 import { StaminaGauge } from '../features/stamina';
 import { ActionPanel } from '../features/actions';
+import { TurnOverlay, TurnPanel } from '../features/turn';
 import { AttemptList, AttemptReview } from '../features/records';
 import { useChallenge } from './useChallenge';
 
 const {
   routeId, shownRoute, shownContacts, selected, shownStates, shownBalance, targetMark, locked,
   remaining, max, preview, result, target, moves, attempts, active, frame, step, stored,
+  allowedSide, selectedPlan,
   start, chooseLimb, chooseHold, execute, open, close, jump,
 } = useChallenge();
 const caption = computed(() => active.value ? '历史记录 · 第 ' + (step.value + 1) + ' 步'
@@ -29,6 +31,7 @@ const caption = computed(() => active.value ? '历史记录 · 第 ' + (step.val
     <div class="dashboard">
       <RouteList :active="routeId" :reviewing="Boolean(active)" @choose="start" />
       <WallBoard :route="shownRoute" :states="shownStates" :locked="locked" :caption="caption" @choose="chooseHold" @reset="start(routeId)">
+        <TurnOverlay :route="shownRoute" :preview="preview" :frame="frame" />
         <template #climber>
           <ClimberPose :route="shownRoute" :contacts="shownContacts" :selected="frame?.move.limb ?? selected"
             :attempted="frame?.failure ? frame.move.target : targetMark?.id" />
@@ -44,6 +47,8 @@ const caption = computed(() => active.value ? '历史记录 · 第 ' + (step.val
           <StaminaGauge :remaining="remaining" :max="max" :pending="preview?.cost ?? 0" />
           <div class="balance-line"><span><Activity :size="15" /> 当前支撑</span><b>{{ shownBalance.margin }} 余量</b></div>
           <LimbControls :contacts="shownContacts" :selected="selected" :locked="locked" @choose="chooseLimb" />
+          <TurnPanel :preview="preview" :allowed-side="allowedSide" :selected-plan="selectedPlan"
+            @side="allowedSide = $event" @pick="selectedPlan = $event" />
           <ActionPanel :preview="preview" :invalid-target="Boolean(target && !preview)" :locked="locked" @execute="execute" />
           <button v-if="result" class="review-button" @click="attempts[0] && open(attempts[0])">回看本次挑战 <ChevronRight :size="16" /></button>
         </template>
